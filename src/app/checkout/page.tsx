@@ -9,6 +9,19 @@ export default function CheckoutPage() {
   const { cart, cartTotal, clearCart } = useCart();
   const router = useRouter();
   const [isProcessing, setIsProcessing] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    address: '',
+    city: '',
+    zipCode: '',
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
 
   if (cart.length === 0) {
     return (
@@ -26,12 +39,29 @@ export default function CheckoutPage() {
     e.preventDefault();
     setIsProcessing(true);
     
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    
-    clearCart();
-    setIsProcessing(false);
-    router.push('/checkout/success');
+    try {
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: `${formData.firstName} ${formData.lastName}`,
+          customerEmail: formData.email,
+          amount: cartTotal,
+          items: cart,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Checkout failed');
+      }
+
+      clearCart();
+      router.push('/checkout/success');
+    } catch (error: any) {
+      alert(error.message);
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   return (
@@ -45,23 +75,27 @@ export default function CheckoutPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-medium text-slate-700">First Name</label>
-                <input required type="text" className="p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+                <input required name="firstName" value={formData.firstName} onChange={handleInputChange} type="text" className="p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
               </div>
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-medium text-slate-700">Last Name</label>
-                <input required type="text" className="p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+                <input required name="lastName" value={formData.lastName} onChange={handleInputChange} type="text" className="p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+              </div>
+              <div className="flex flex-col gap-2 md:col-span-2">
+                <label className="text-sm font-medium text-slate-700">Email Address</label>
+                <input required name="email" value={formData.email} onChange={handleInputChange} type="email" className="p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
               </div>
               <div className="flex flex-col gap-2 md:col-span-2">
                 <label className="text-sm font-medium text-slate-700">Address</label>
-                <input required type="text" className="p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+                <input required name="address" value={formData.address} onChange={handleInputChange} type="text" className="p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
               </div>
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-medium text-slate-700">City</label>
-                <input required type="text" className="p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+                <input required name="city" value={formData.city} onChange={handleInputChange} type="text" className="p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
               </div>
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-medium text-slate-700">Zip Code</label>
-                <input required type="text" className="p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+                <input required name="zipCode" value={formData.zipCode} onChange={handleInputChange} type="text" className="p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
               </div>
             </div>
           </div>
