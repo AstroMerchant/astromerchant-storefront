@@ -1,0 +1,58 @@
+import { Product } from '../types/product';
+
+export const products: Product[] = [
+  {
+    id: '1',
+    name: 'Astro Widget Pro',
+    description: 'High-performance widget for all your interstellar needs.',
+    price: 29.99,
+    category: 'Widgets',
+    image: 'https://via.placeholder.com/300',
+    stock: 10,
+  },
+  {
+    id: '2',
+    name: 'Cosmic Gear',
+    description: 'Durable gear for exploring the furthest reaches of the galaxy.',
+    price: 149.50,
+    category: 'Gear',
+    image: 'https://via.placeholder.com/300',
+    stock: 5,
+  },
+  {
+    id: '3',
+    name: 'Nebula Lamp',
+    description: 'Beautiful ambient lighting that mimics a distant nebula.',
+    price: 45.00,
+    category: 'Decor',
+    image: 'https://via.placeholder.com/300',
+    stock: 20,
+  },
+  {
+    id: '4',
+    name: 'Star Mapper',
+    description: 'Precision mapping tool for celestial navigation.',
+    price: 89.99,
+    category: 'Tools',
+    image: 'https://via.placeholder.com/300',
+    stock: 15,
+  },
+  {
+    id: '5',
+    name: 'Galactic Compass',
+    description: 'Never get lost in the void again with this advanced compass.',
+    price: 34.99,
+    category: 'Tools',
+    image: 'https://via.placeholder.com/300',
+    stock: 8,
+  },
+  {
+    id: '6',
+    name: 'Void-Proof Boots',
+    description: 'Keep your feet warm and protected in the vacuum of space.',
+    price: 199.00,
+    category: 'Gear',
+    image: 'https://via.placeholder.com/300',
+    stock: 12,
+  },
+];
